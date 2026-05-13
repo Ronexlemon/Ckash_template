@@ -10,7 +10,7 @@ import {
 import { WagmiProvider, createConfig, http } from 'wagmi';
 //import { celo, celoAlfajores } from 'wagmi/chains';
 import { crossfi } from '@/chains/crossfi';
-import { somniaTestnet,liskSepolia, celoAlfajores, polygonAmoy, baseSepolia, celoSepolia, arbitrumSepolia } from 'viem/chains';
+import {celoAlfajores, polygonAmoy, baseSepolia, celoSepolia, arbitrumSepolia } from 'viem/chains';
 import Layout from '../components/Layout';
 import { injectedWallet } from '@rainbow-me/rainbowkit/wallets';
 
@@ -30,10 +30,9 @@ const connectors = connectorsForWallets(
 
 const config = createConfig({
   connectors,
-  chains: [arbitrumSepolia,celoAlfajores,polygonAmoy,baseSepolia,liskSepolia,celoSepolia],
+  chains: [arbitrumSepolia,celoAlfajores,polygonAmoy,baseSepolia,celoSepolia],
   transports: {
     [arbitrumSepolia.id]: http()   ,  
-    [liskSepolia.id]: http("https://rpc.sepolia-api.lisk.com"),
     [baseSepolia.id]: http()   ,   
     [celoAlfajores.id]: http()   ,   
     [celoSepolia.id]: http()   ,   
