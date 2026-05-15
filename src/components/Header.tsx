@@ -11,7 +11,7 @@ export default function Header() {
   const { connect } = useConnect();
 
   useEffect(() => {
-    if (window.ethereum && window.ethereum.isCkash) {
+    if (window.ethereum && window.ethereum.isCKash) {
       setHideConnectBtn(true);
       connect({ connector: injected({ target: 'metaMask' }) });
     }
